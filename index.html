@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>密碼產生器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f0f13;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1a1a24;
+      border: 1px solid #2a2a3a;
+      border-radius: 16px;
+      padding: 40px;
+      width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #12121a;
+      border: 1px solid #2a2a3a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.2s;
+    }
+
+    .control-row:hover {
+      border-color: #3a3a55;
+    }
+
+    .control-row .icon {
+      font-size: 20px;
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .control-row .label {
+      flex: 1;
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .control-row .label span {
+      display: block;
+      font-size: 11px;
+      color: #555;
+      margin-top: 2px;
+      font-family: monospace;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter button {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #222230;
+      color: #ccc;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .counter button:hover {
+      background: #2e2e45;
+      border-color: #5a5aff;
+      color: #fff;
+    }
+
+    .counter button:active {
+      transform: scale(0.92);
+    }
+
+    .counter .count {
+      width: 32px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .divider {
+      height: 1px;
+      background: #2a2a3a;
+      margin: 24px 0;
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 14px;
+      background: #5a5aff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+
+    .generate-btn:hover {
+      background: #6e6eff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(90,90,255,0.35);
+    }
+
+    .generate-btn:active {
+      transform: translateY(0);
+    }
+
+    .result-area {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .result-area.visible {
+      display: block;
+    }
+
+    .password-display {
+      background: #12121a;
+      border: 1px solid #2a2a3a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .password-text {
+      flex: 1;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: #7aff8a;
+      letter-spacing: 2px;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      background: #222230;
+      border: 1px solid #333;
+      border-radius: 7px;
+      color: #aaa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #2e2e45;
+      border-color: #5a5aff;
+      color: #fff;
+    }
+
+    .copy-btn.copied {
+      background: #1a3a1a;
+      border-color: #3aaa3a;
+      color: #7aff8a;
+    }
+
+    .strength-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .strength-bar {
+      flex: 1;
+      height: 4px;
+      background: #2a2a3a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s, background 0.4s;
+    }
+
+    .strength-label {
+      font-size: 11px;
+      color: #666;
+      width: 32px;
+      text-align: right;
+    }
+
+    .error-msg {
+      background: #2a1515;
+      border: 1px solid #5a2020;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #ff7a7a;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>密碼產生器</h1>
+
+  <div class="section-label">字元設定</div>
+
+  <div class="controls">
+    <div class="control-row">
+      <div class="icon">🔡</div>
+      <div class="label">
+        英文字母
+        <span>a-z, A-Z</span>
+      </div>
+      <div class="counter">
+        <button onclick="adjust('letters', -1)">−</button>
+        <div class="count" id="letters-count">6</div>
+        <button onclick="adjust('letters', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="icon">🔢</div>
+      <div class="label">
+        數字
+        <span>0-9</span>
+      </div>
+      <div class="counter">
+        <button onclick="adjust('numbers', -1)">−</button>
+        <div class="count" id="numbers-count">2</div>
+        <button onclick="adjust('numbers', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="icon">✳️</div>
+      <div class="label">
+        特殊符號
+        <span>!@#$%^&*...</span>
+      </div>
+      <div class="counter">
+        <button onclick="adjust('symbols', -1)">−</button>
+        <div class="count" id="symbols-count">2</div>
+        <button onclick="adjust('symbols', 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="generate-btn" onclick="generate()">產生密碼</button>
+
+  <div class="error-msg" id="error-msg">請至少選擇一個字元數量（總長度 > 0）</div>
+
+  <div class="result-area" id="result-area">
+    <div class="divider"></div>
+    <div class="password-display">
+      <div class="password-text" id="password-text"></div>
+      <button class="copy-btn" id="copy-btn" onclick="copyPassword()">複製</button>
+    </div>
+    <div class="strength-bar-wrap">
+      <div class="strength-bar">
+        <div class="strength-fill" id="strength-fill"></div>
+      </div>
+      <div class="strength-label" id="strength-label"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const state = { letters: 6, numbers: 2, symbols: 2 };
+
+  const CHARS = {
+    letters: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    numbers: '0123456789',
+    symbols: '!@#$%^&*()-_=+[]{}|;:,.<>?'
+  };
+
+  function adjust(type, delta) {
+    state[type] = Math.max(0, Math.min(20, state[type] + delta));
+    document.getElementById(type + '-count').textContent = state[type];
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function generate() {
+    const total = state.letters + state.numbers + state.symbols;
+    const errorEl = document.getElementById('error-msg');
+
+    if (total === 0) {
+      errorEl.classList.add('visible');
+      document.getElementById('result-area').classList.remove('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+
+    const pool = [];
+    for (const [type, count] of Object.entries(state)) {
+      const chars = CHARS[type];
+      for (let i = 0; i < count; i++) {
+        pool.push(chars[Math.floor(Math.random() * chars.length)]);
+      }
+    }
+
+    const password = shuffle(pool).join('');
+    document.getElementById('password-text').textContent = password;
+    document.getElementById('result-area').classList.add('visible');
+
+    // Reset copy button
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.textContent = '複製';
+    copyBtn.classList.remove('copied');
+
+    // Strength
+    updateStrength(total, state.symbols > 0, state.numbers > 0);
+  }
+
+  function updateStrength(length, hasSymbols, hasNumbers) {
+    let score = 0;
+    if (length >= 8)  score++;
+    if (length >= 12) score++;
+    if (length >= 16) score++;
+    if (hasNumbers)   score++;
+    if (hasSymbols)   score++;
+
+    const levels = [
+      { label: '弱', color: '#ff4444', pct: '20%' },
+      { label: '弱', color: '#ff6644', pct: '35%' },
+      { label: '普通', color: '#ffaa00', pct: '55%' },
+      { label: '強',  color: '#88cc00', pct: '75%' },
+      { label: '強',  color: '#44bb44', pct: '90%' },
+      { label: '極強', color: '#7aff8a', pct: '100%' },
+    ];
+
+    const lvl = levels[Math.min(score, 5)];
+    const fill = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+    fill.style.width = lvl.pct;
+    fill.style.background = lvl.color;
+    label.textContent = lvl.label;
+    label.style.color = lvl.color;
+  }
+
+  function copyPassword() {
+    const text = document.getElementById('password-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = '已複製';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '複製';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
