@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>密碼產生器</title>
   <style>
+    @font-face {
+      font-family: 'JF-Openhuninn';
+      src: url('jf-openhuninn.ttf') format('truetype');
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,9 +17,9 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f0f13;
-      color: #e0e0e0;
+      font-family: 'JF-Openhuninn', -apple-system, sans-serif;
+      background: #f5f4f0;
+      color: #2c2c2c;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -22,70 +27,55 @@
     }
 
     .card {
-      background: #1a1a24;
-      border: 1px solid #2a2a3a;
-      border-radius: 16px;
-      padding: 40px;
-      width: 480px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 36px;
+      width: 420px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
     }
 
     h1 {
-      font-size: 22px;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 32px;
-      letter-spacing: 0.5px;
+      font-size: 20px;
+      font-weight: normal;
+      color: #1a1a1a;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
     }
 
     .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #666;
-      margin-bottom: 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 14px;
     }
 
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .control-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: #12121a;
-      border: 1px solid #2a2a3a;
-      border-radius: 10px;
-      padding: 14px 16px;
-      transition: border-color 0.2s;
-    }
-
-    .control-row:hover {
-      border-color: #3a3a55;
-    }
-
-    .control-row .icon {
-      font-size: 20px;
-      width: 28px;
-      text-align: center;
-      flex-shrink: 0;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #faf9f7;
+      border: 1px solid #ebebeb;
     }
 
     .control-row .label {
       flex: 1;
       font-size: 14px;
-      color: #bbb;
+      color: #444;
     }
 
     .control-row .label span {
       display: block;
       font-size: 11px;
-      color: #555;
+      color: #bbb;
       margin-top: 2px;
       font-family: monospace;
     }
@@ -93,30 +83,28 @@
     .counter {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .counter button {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid #333;
-      background: #222230;
-      color: #ccc;
-      font-size: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      color: #555;
+      font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.15s;
       flex-shrink: 0;
-      line-height: 1;
     }
 
     .counter button:hover {
-      background: #2e2e45;
-      border-color: #5a5aff;
-      color: #fff;
+      border-color: #6c63ff;
+      color: #6c63ff;
     }
 
     .counter button:active {
@@ -124,41 +112,33 @@
     }
 
     .counter .count {
-      width: 32px;
+      width: 28px;
       text-align: center;
       font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .divider {
-      height: 1px;
-      background: #2a2a3a;
-      margin: 24px 0;
+      color: #1a1a1a;
     }
 
     .generate-btn {
       width: 100%;
-      padding: 14px;
-      background: #5a5aff;
+      padding: 13px;
+      background: #6c63ff;
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 15px;
-      font-weight: 600;
+      font-family: 'JF-Openhuninn', sans-serif;
       cursor: pointer;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       transition: all 0.2s;
     }
 
     .generate-btn:hover {
-      background: #6e6eff;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(90,90,255,0.35);
+      background: #7b73ff;
+      box-shadow: 0 4px 16px rgba(108,99,255,0.3);
     }
 
     .generate-btn:active {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     .result-area {
@@ -170,11 +150,17 @@
       display: block;
     }
 
+    .divider {
+      height: 1px;
+      background: #efefef;
+      margin-bottom: 18px;
+    }
+
     .password-display {
-      background: #12121a;
-      border: 1px solid #2a2a3a;
-      border-radius: 10px;
-      padding: 16px 18px;
+      background: #faf9f7;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -184,9 +170,8 @@
     .password-text {
       flex: 1;
       font-family: "Courier New", Courier, monospace;
-      font-size: 18px;
-      font-weight: 600;
-      color: #7aff8a;
+      font-size: 17px;
+      color: #2c2c2c;
       letter-spacing: 2px;
       word-break: break-all;
       line-height: 1.5;
@@ -194,26 +179,25 @@
 
     .copy-btn {
       flex-shrink: 0;
-      padding: 7px 14px;
-      background: #222230;
-      border: 1px solid #333;
-      border-radius: 7px;
-      color: #aaa;
+      padding: 6px 12px;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      color: #777;
       font-size: 12px;
+      font-family: 'JF-Openhuninn', sans-serif;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .copy-btn:hover {
-      background: #2e2e45;
-      border-color: #5a5aff;
-      color: #fff;
+      border-color: #6c63ff;
+      color: #6c63ff;
     }
 
     .copy-btn.copied {
-      background: #1a3a1a;
-      border-color: #3aaa3a;
-      color: #7aff8a;
+      border-color: #52c47e;
+      color: #52c47e;
     }
 
     .strength-bar-wrap {
@@ -224,8 +208,8 @@
 
     .strength-bar {
       flex: 1;
-      height: 4px;
-      background: #2a2a3a;
+      height: 3px;
+      background: #ebebeb;
       border-radius: 2px;
       overflow: hidden;
     }
@@ -238,19 +222,19 @@
 
     .strength-label {
       font-size: 11px;
-      color: #666;
-      width: 32px;
+      color: #bbb;
+      width: 28px;
       text-align: right;
     }
 
     .error-msg {
-      background: #2a1515;
-      border: 1px solid #5a2020;
+      background: #fff5f5;
+      border: 1px solid #ffd5d5;
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-size: 13px;
-      color: #ff7a7a;
-      margin-top: 14px;
+      color: #e05555;
+      margin-top: 12px;
       display: none;
     }
 
@@ -268,7 +252,6 @@
 
   <div class="controls">
     <div class="control-row">
-      <div class="icon">🔡</div>
       <div class="label">
         英文字母
         <span>a-z, A-Z</span>
@@ -281,7 +264,6 @@
     </div>
 
     <div class="control-row">
-      <div class="icon">🔢</div>
       <div class="label">
         數字
         <span>0-9</span>
@@ -294,7 +276,6 @@
     </div>
 
     <div class="control-row">
-      <div class="icon">✳️</div>
       <div class="label">
         特殊符號
         <span>!@#$%^&*...</span>
@@ -309,10 +290,10 @@
 
   <button class="generate-btn" onclick="generate()">產生密碼</button>
 
-  <div class="error-msg" id="error-msg">請至少選擇一個字元數量（總長度 > 0）</div>
+  <div class="error-msg" id="error-msg">請至少選擇一個字元數量</div>
 
   <div class="result-area" id="result-area">
-    <div class="divider"></div>
+    <div class="divider" style="margin-top:18px"></div>
     <div class="password-display">
       <div class="password-text" id="password-text"></div>
       <button class="copy-btn" id="copy-btn" onclick="copyPassword()">複製</button>
@@ -371,12 +352,10 @@
     document.getElementById('password-text').textContent = password;
     document.getElementById('result-area').classList.add('visible');
 
-    // Reset copy button
     const copyBtn = document.getElementById('copy-btn');
     copyBtn.textContent = '複製';
     copyBtn.classList.remove('copied');
 
-    // Strength
     updateStrength(total, state.symbols > 0, state.numbers > 0);
   }
 
@@ -389,12 +368,12 @@
     if (hasSymbols)   score++;
 
     const levels = [
-      { label: '弱', color: '#ff4444', pct: '20%' },
-      { label: '弱', color: '#ff6644', pct: '35%' },
-      { label: '普通', color: '#ffaa00', pct: '55%' },
-      { label: '強',  color: '#88cc00', pct: '75%' },
-      { label: '強',  color: '#44bb44', pct: '90%' },
-      { label: '極強', color: '#7aff8a', pct: '100%' },
+      { label: '弱',  color: '#f56565', pct: '20%' },
+      { label: '弱',  color: '#ed8936', pct: '35%' },
+      { label: '普通', color: '#ecc94b', pct: '55%' },
+      { label: '強',  color: '#68d391', pct: '75%' },
+      { label: '強',  color: '#48bb78', pct: '90%' },
+      { label: '極強', color: '#38a169', pct: '100%' },
     ];
 
     const lvl = levels[Math.min(score, 5)];
